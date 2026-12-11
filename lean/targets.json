@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062942-62C8-SharpRadiusBoundForBlockMatrixEigenvalues",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $r>0$ and $\\varepsilon>0$, do there exist a positive integer $n$, matrices $A,N,B\\in\\mathbb C^{n\\times n}$, a center $c\\in\\mathbb C$, and an index $j\\in\\{0,\\ldots,n-1\\}$ such that $N$ is normal, its spectrum is contained in the closed disk $\\{z\\in\\mathbb C: |z-c|\\le r\\}$, the block matrix\n$$M=\\begin{bmatrix}A&N\\\\N^*&B\\end{bmatrix}$$\nis positive semidefinite, and\n$$\\lambda_{1+2j}(M)\\ge\\lambda_{1+j}(A+B)+r-\\varepsilon\\,?$$",
+          "title": "Sharpness of the additive radius bound for block matrix eigenvalues",
+          "value": "This question asks whether the additive spectral disk radius in the eigenvalue bound for positive semidefinite block matrices is sharp when the off-diagonal block is normal and the comparison index may be chosen."
+        },
+        "zh": {
+          "statement": "对任意 $r>0$ 和 $\\varepsilon>0$，是否存在正整数 $n$、矩阵 $A,N,B\\in\\mathbb C^{n\\times n}$、圆心 $c\\in\\mathbb C$ 和指标 $j\\in\\{0,\\ldots,n-1\\}$，使得 $N$ 正规，$N$ 的谱包含在闭圆盘 $\\{z\\in\\mathbb C:|z-c|\\le r\\}$ 内，块矩阵\n$$M=\\begin{bmatrix}A&N\\\\N^*&B\\end{bmatrix}$$\n半正定，且\n$$\\lambda_{1+2j}(M)\\ge\\lambda_{1+j}(A+B)+r-\\varepsilon\\,?$$",
+          "title": "半正定块矩阵特征值加法半径界的尖锐性",
+          "value": "本问检验半正定块矩阵特征值上界中的加法谱圆盘半径是否尖锐。非对角块要求正规，比较指标可以选取。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Bourin",
+          "Eun-Young Lee"
+        ],
+        "locator": "Section Two, Question Two dot Five, first question, printed page five.",
+        "path": "README.md",
+        "prior_credit": "Jean-Christophe Bourin and Eun-Young Lee proved the upper bound in Corollary Two dot Four and asked its sharpness in the first part of Question Two dot Five.",
+        "revision": "eb1b6be6b3396f6ffe7102554a9a5b7df72234c9",
+        "sha256": "2c428930d0ff8881678eb67e2f6919f0a67d648865610ffb89c0661b778c9e3d"
+      },
+      "state": "preparing",
+      "target_digest": "2ea488869389a7ce54a9388888a7cc0536e7004d9d6d9ede5e25d07959caedcc"
+    }
+  }
 }
