@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $r>0$ and $\\varepsilon>0$, do there exist a positive integer $n$",
+      "id": "parameters",
+      "lean_fragment": "  ∀ r ε : ℝ, 0 < r → 0 < ε →\n    ∃ n : ℕ, 0 < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a positive integer $n$, matrices $A,N,B\\in\\mathbb C^{n\\times n}$, a center $c\\in\\mathbb C$, and an index $j\\in\\{0,\\ldots,n-1\\}$",
+      "id": "witnesses",
+      "lean_fragment": "    ∃ n : ℕ, 0 < n ∧\n      ∃ (A N B : Matrix (Fin n) (Fin n) ℂ) (center : ℂ) (j : Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the block matrix\n$$M=\\begin{bmatrix}A&N\\\\N^*&B\\end{bmatrix}$$\nis positive semidefinite",
+      "id": "block-positivity",
+      "lean_fragment": "        let M := Matrix.fromBlocks A N N.conjTranspose B\n        M.PosSemidef ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The symbol $N^*$ denotes conjugate transpose, and normality means $N^*N=NN^*$.",
+      "id": "normality",
+      "lean_fragment": "        N.conjTranspose * N = N * N.conjTranspose ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "its spectrum is contained in the closed disk $\\{z\\in\\mathbb C: |z-c|\\le r\\}$",
+      "id": "spectral-disk",
+      "lean_fragment": "        (∀ z : ℂ, Polynomial.eval z (Matrix.charpoly N) = 0 → ‖z - center‖ ≤ r) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a Hermitian $d\\times d$ matrix $S$, write $\\lambda_1(S)\\ge\\cdots\\ge\\lambda_d(S)$ for its eigenvalues in decreasing order, counted with multiplicity. The positivity of $M$ makes both $M$ and $A+B$ Hermitian.",
+      "id": "ordered-eigenvalues",
+      "lean_fragment": "        ∃ (fullEigenvalues : Fin (2 * n) → ℝ) (sumEigenvalues : Fin n → ℝ)\n          (i : Fin (2 * n)),\n          i.val = 2 * j.val ∧\n          Antitone fullEigenvalues ∧\n          Antitone sumEigenvalues ∧\n          Matrix.charpoly M =\n            ∏ k : Fin (2 * n), (Polynomial.X - Polynomial.C (Complex.ofReal (fullEigenvalues k))) ∧\n          Matrix.charpoly (A + B) =\n            ∏ k : Fin n, (Polynomial.X - Polynomial.C (Complex.ofReal (sumEigenvalues k))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lambda_{1+2j}(M)\\ge\\lambda_{1+j}(A+B)+r-\\varepsilon\\,?$$",
+      "id": "lower-comparison",
+      "lean_fragment": "          i.val = 2 * j.val ∧\n          Antitone fullEigenvalues ∧\n          Antitone sumEigenvalues ∧\n          Matrix.charpoly M =\n            ∏ k : Fin (2 * n), (Polynomial.X - Polynomial.C (Complex.ofReal (fullEigenvalues k))) ∧\n          Matrix.charpoly (A + B) =\n            ∏ k : Fin n, (Polynomial.X - Polynomial.C (Complex.ofReal (sumEigenvalues k))) ∧\n          fullEigenvalues i ≥ sumEigenvalues j + r - ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eb1b6be6b3396f6ffe7102554a9a5b7df72234c9",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the existential choice of comparison index and encodes the decreasing eigenvalue lists with multiplicities through characteristic polynomial factorizations. It records the precise sharpness question for a proof or a disproof.",
+      "credit": "Jean-Christophe Bourin and Eun-Young Lee proved the upper bound and posed the sharpness question in their November 2021 preprint. This registration covers the first part of Question Two dot Five on page five.",
+      "motivation": "The authors bounded the indicated eigenvalue of a positive semidefinite block matrix by an eigenvalue of its diagonal sum plus the radius of a disk containing the spectrum of the normal off-diagonal block. Their first question asks whether examples can approach that bound to any prescribed positive tolerance.",
+      "statement": "For every $r>0$ and $\\varepsilon>0$, do there exist a positive integer $n$, matrices $A,N,B\\in\\mathbb C^{n\\times n}$, a center $c\\in\\mathbb C$, and an index $j\\in\\{0,\\ldots,n-1\\}$ such that $N$ is normal, its spectrum is contained in the closed disk $\\{z\\in\\mathbb C: |z-c|\\le r\\}$, the block matrix\n$$M=\\begin{bmatrix}A&N\\\\N^*&B\\end{bmatrix}$$\nis positive semidefinite, and\n$$\\lambda_{1+2j}(M)\\ge\\lambda_{1+j}(A+B)+r-\\varepsilon\\,?$$",
+      "title": "Sharpness of the additive radius bound for block matrix eigenvalues"
+    },
+    "zh": {
+      "contribution": "形式化目标保留可选的比较指标，并以特征多项式的分解表示按重数计入的降序特征值列，供证明或否证这条尖锐性命题。",
+      "credit": "Jean-Christophe Bourin 和 Eun-Young Lee 证明了上界，并于二〇二一年十一月预印本中提出尖锐性问题。本登记对应印刷页第五页第二点五问的首问。",
+      "motivation": "作者给出了半正定块矩阵特征值的上界。这个上界由两个对角块之和的相应特征值与包含正规非对角块之谱的圆盘半径相加得到。首问是能否对任意给定的正误差构造逼近这一界的例子。",
+      "statement": "对任意 $r>0$ 和 $\\varepsilon>0$，是否存在正整数 $n$、矩阵 $A,N,B\\in\\mathbb C^{n\\times n}$、圆心 $c\\in\\mathbb C$ 和指标 $j\\in\\{0,\\ldots,n-1\\}$，使得 $N$ 正规，$N$ 的谱包含在闭圆盘 $\\{z\\in\\mathbb C:|z-c|\\le r\\}$ 内，块矩阵\n$$M=\\begin{bmatrix}A&N\\\\N^*&B\\end{bmatrix}$$\n半正定，且\n$$\\lambda_{1+2j}(M)\\ge\\lambda_{1+j}(A+B)+r-\\varepsilon\\,?$$",
+      "title": "半正定块矩阵特征值加法半径界的尖锐性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062942-62C8-SharpRadiusBoundForBlockMatrixEigenvalues",
+  "review_scope": {
+    "boundary_cases": "Radius and tolerance must be strictly positive, the disk includes its boundary, singular positive semidefinite blocks are allowed, and the least and greatest permissible comparison indices have the same meaning as on the printed page.",
+    "correspondence": {
+      "conclusion": "For the chosen witnesses the relevant full eigenvalue is at least the diagonal-sum eigenvalue plus the radius minus the tolerance. The indices are exactly those in the first question after converting from one-based to zero-based positions.",
+      "correspondence": "Finite complex matrices, the block constructor and the positive semidefinite predicate express the matrix assumptions. Real antitone eigenvalue lists and the characteristic polynomial products give the intended individual eigenvalues.",
+      "definitions": "Work over the complex numbers in finite dimension. The block uses the conjugate transpose of a normal matrix, its spectrum is given by characteristic polynomial roots, and the Hermitian eigenvalues are sorted in weakly decreasing order with multiplicities.",
+      "hypotheses": "The radius and tolerance are positive. The chosen dimension is positive, the chosen comparison index is valid, the off-diagonal block is normal, its spectrum lies in a single closed disk of the given radius, and the full block is positive semidefinite.",
+      "reviewer": "site-review-E-YkG_3fAqgwlPRC4hoYzdw6dABrJ3UPzb5vvWYbiTk",
+      "scope": "The first question allows some comparison index and a dimension selected for the witness. The last sentence and the operator norm paragraph on page six ask the stronger fixed-zero version. The authors already proved the corresponding upper bound.",
+      "source_statement": "The source is the first sentence of Question Two dot Five, on the fifth printed and PDF page of the November 2021 arXiv preprint by Jean-Christophe Bourin and Eun-Young Lee."
+    },
+    "dependencies": "The target imports Mathlib for finite complex matrices, positive semidefiniteness, characteristic polynomials, finite products and the complex norm. The Hermitian spectral theorem explains the real factorizations in the statement. Source registration and subsequent elaboration are separate checks.",
+    "domains": "The parameters are real, the size is a positive natural number, the matrices and disk center are complex, and the two ordered eigenvalue lists take real values. Both index sets have the sizes determined by the block dimension.",
+    "nonvacuity": "The positive parameters exist and allow arbitrarily small tolerance. The hypotheses on matrices and spectrum alone are satisfiable, but for tolerance smaller than radius the comparison asks for a positive spectral gap.",
+    "preparer": "site-publication-eb1b6be6b3396f6ffe7102554a9a5b7df72234c9",
+    "reviewer": "site-review-E-YkG_3fAqgwlPRC4hoYzdw6dABrJ3UPzb5vvWYbiTk",
+    "source_sha256": "2c428930d0ff8881678eb67e2f6919f0a67d648865610ffb89c0661b778c9e3d",
+    "target_digest": "2ea488869389a7ce54a9388888a7cc0536e7004d9d6d9ede5e25d07959caedcc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Christophe Bourin",
+      "Eun-Young Lee"
+    ],
+    "locator": "Section Two, Question Two dot Five, first question, printed page five.",
+    "path": "README.md",
+    "prior_credit": "Jean-Christophe Bourin and Eun-Young Lee proved the upper bound in Corollary Two dot Four and asked its sharpness in the first part of Question Two dot Five.",
+    "revision": "eb1b6be6b3396f6ffe7102554a9a5b7df72234c9",
+    "sha256": "2c428930d0ff8881678eb67e2f6919f0a67d648865610ffb89c0661b778c9e3d"
+  },
+  "source_digest": "2c428930d0ff8881678eb67e2f6919f0a67d648865610ffb89c0661b778c9e3d",
+  "sources": {
+    "README.md": {
+      "sha256": "2c428930d0ff8881678eb67e2f6919f0a67d648865610ffb89c0661b778c9e3d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ r ε : ℝ, 0 < r → 0 < ε →\n    ∃ n : ℕ, 0 < n ∧\n      ∃ (A N B : Matrix (Fin n) (Fin n) ℂ) (center : ℂ) (j : Fin n),\n        let M := Matrix.fromBlocks A N N.conjTranspose B\n        M.PosSemidef ∧\n        N.conjTranspose * N = N * N.conjTranspose ∧\n        (∀ z : ℂ, Polynomial.eval z (Matrix.charpoly N) = 0 → ‖z - center‖ ≤ r) ∧\n        ∃ (fullEigenvalues : Fin (2 * n) → ℝ) (sumEigenvalues : Fin n → ℝ)\n          (i : Fin (2 * n)),\n          i.val = 2 * j.val ∧\n          Antitone fullEigenvalues ∧\n          Antitone sumEigenvalues ∧\n          Matrix.charpoly M =\n            ∏ k : Fin (2 * n), (Polynomial.X - Polynomial.C (Complex.ofReal (fullEigenvalues k))) ∧\n          Matrix.charpoly (A + B) =\n            ∏ k : Fin n, (Polynomial.X - Polynomial.C (Complex.ofReal (sumEigenvalues k))) ∧\n          fullEigenvalues i ≥ sumEigenvalues j + r - ε\n",
+    "state": "preparing",
+    "target_digest": "2ea488869389a7ce54a9388888a7cc0536e7004d9d6d9ede5e25d07959caedcc"
+  },
+  "target_id": "proposition"
+}

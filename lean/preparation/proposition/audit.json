@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source and Lean both leave zero radius and zero tolerance outside the claim. The tolerance has no positive lower threshold.",
+      "clause": "parameters",
+      "conclusion": "For every allowed pair there must be witnesses that satisfy the remaining conditions and comparison.",
+      "definitions": "The radius describes a disk in the complex plane. The tolerance is a real additive error in the eigenvalue comparison.",
+      "dependencies": "The remaining existential binders are inside the two implications, allowing all witnesses to depend on both real parameters.",
+      "hypotheses": "Both inequalities in the antecedent are strict, so the radius and the tolerance each exceed zero.",
+      "nonvacuity": "Positive radii and tolerances include arbitrarily small positive tolerances, which is the regime that tests sharpness.",
+      "quantifiers": "The paper fixes each positive radius and tolerance arbitrarily. Lean universally quantifies both real parameters before selecting any witnesses.",
+      "scope_and_credit": "These are the opening parameters of Bourin and Lee’s first question on printed page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The allowed index values run from zero to one less than the dimension. In dimension one this leaves only zero.",
+      "clause": "witnesses",
+      "conclusion": "One set of witnesses must meet the matrix assumptions and yield the claimed lower comparison at its chosen index.",
+      "definitions": "The finite type of size n indexes rows and columns of each block and represents the allowed zero-based comparison indices.",
+      "dependencies": "The same index controls the eigenvalue of the diagonal sum and, after doubling, the eigenvalue of the full block.",
+      "hypotheses": "The dimension is explicitly positive. The three matrices have the same size, and the disk center is an unrestricted complex scalar.",
+      "nonvacuity": "Positive dimensions give nonempty index sets. The paper permits selecting a dimension large enough for the example.",
+      "quantifiers": "After the real parameters are given, the dimension, three complex square matrices, center and valid comparison index are all existential.",
+      "scope_and_credit": "The first sentence of Bourin and Lee’s Question Two dot Five allows an index to be chosen. Its final sentence singles out zero in a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive semidefiniteness allows singular full matrices and singular diagonal blocks in the source and Lean.",
+      "clause": "block-positivity",
+      "conclusion": "The eigenvalue comparison uses this same full matrix and this same diagonal sum, with positivity ensuring they have real eigenvalues.",
+      "definitions": "The block constructor places the normal block in the upper right and its conjugate transpose in the lower left. The diagonal blocks remain in the source order.",
+      "dependencies": "The block order and positive semidefinite predicate are expressed by the Mathlib matrix block constructor and positivity definition.",
+      "hypotheses": "The full block is positive semidefinite. Its diagonal blocks are positive semidefinite as principal blocks, and their sum is Hermitian.",
+      "nonvacuity": "For example the zero blocks fulfill positivity. The lower comparison remains an additional condition on the witnesses.",
+      "quantifiers": "The full matrix is determined from the selected diagonal and off-diagonal blocks rather than quantified separately.",
+      "scope_and_credit": "The block and positivity are stated explicitly on printed page five. The proof of Proposition Three dot Four on page seven illustrates the source usage of positive semidefinite.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition permits scalar, singular and repeated-eigenvalue normal blocks and imposes no invertibility or simplicity requirement.",
+      "clause": "normality",
+      "conclusion": "The witnesses for the eigenvalue comparison must include an off-diagonal matrix satisfying this normality identity.",
+      "definitions": "A complex square matrix is normal exactly when its product with its conjugate transpose is independent of the order of the two factors.",
+      "dependencies": "The Lean equation uses multiplication of the same complex square blocks and the same conjugate transpose as the lower-left block.",
+      "hypotheses": "The equality is required separately from positive semidefiniteness of the full block and containment of the spectrum.",
+      "nonvacuity": "Scalar matrices satisfy the identity, so normality alone does not prevent witnesses or establish sharpness.",
+      "quantifiers": "The commutation identity is required of the chosen off-diagonal matrix within the existential conditions.",
+      "scope_and_credit": "Normality is an explicit hypothesis in Corollary Two dot Four and in the first question of Bourin and Lee.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Boundary points at distance equal to the radius are included, as in the norm bound in the proof of Corollary Two dot Four.",
+      "clause": "spectral-disk",
+      "conclusion": "The chosen matrices must satisfy containment and the lower eigenvalue comparison simultaneously for the given radius.",
+      "definitions": "For complex finite matrices the roots of the characteristic polynomial are precisely the spectral points. The complex norm gives the distance to the center.",
+      "dependencies": "The expression evaluates the characteristic polynomial over the complex numbers and tests its zeros with the usual complex norm.",
+      "hypotheses": "The disk condition uses the same given positive radius for every spectral point and the same chosen complex center.",
+      "nonvacuity": "A disk centered at the scalar entry contains the spectrum of a scalar block. The spectral hypothesis alone leaves the sharpness comparison open.",
+      "quantifiers": "One center is chosen with the matrices. Every root of the normal block’s characteristic polynomial must lie within the resulting disk.",
+      "scope_and_credit": "The disc hypothesis and the scalar shift by its center are in Bourin and Lee’s Corollary Two dot Four and its proof immediately before the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal eigenvalues are allowed and occupy repeated positions. The full list has twice the size of the list for the diagonal sum.",
+      "clause": "ordered-eigenvalues",
+      "conclusion": "The two factorizations and the ordering identify the real eigenvalues at the positions used in the lower comparison.",
+      "definitions": "Antitonicity represents weakly decreasing order. The product of linear factors of each characteristic polynomial represents roots with algebraic multiplicity.",
+      "dependencies": "The full block is indexed by the disjoint union of two copies of the block index type, of cardinality twice the block dimension.",
+      "hypotheses": "The full matrix is Hermitian by positivity, and the diagonal sum is Hermitian because each diagonal block is Hermitian.",
+      "nonvacuity": "Hermitian matrices in finite dimension have real eigenvalues and admit these factorizations. Positivity does not impose distinct eigenvalues.",
+      "quantifiers": "For each eligible choice of matrices the target encodes the full eigenvalue list and the diagonal-sum list by real-valued witnesses of the corresponding lengths.",
+      "scope_and_credit": "The ordering convention comes from the paragraph after Theorem Two dot One, on printed page three of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least allowed index compares the largest eigenvalues. The largest allowed index maps to the penultimate full-list position. A zero tolerance is outside scope.",
+      "clause": "lower-comparison",
+      "conclusion": "The full-block eigenvalue is at least the diagonal-sum eigenvalue plus the radius minus the tolerance, in agreement with the printed inequality direction.",
+      "definitions": "The paper indexes eigenvalues from one. Subtracting one from each printed subscript gives twice the index for the full block and the index itself for the diagonal sum.",
+      "dependencies": "The comparison depends on the repeated roots in decreasing order and the exact doubling equation for the full-list index.",
+      "hypotheses": "The comparison is required for the same normal block, positive completion and spectral disk chosen earlier, and uses the given positive parameters.",
+      "nonvacuity": "When the tolerance is smaller than the radius, the comparison requires a strictly positive gap over the diagonal-sum eigenvalue.",
+      "quantifiers": "The source requires the lower bound at some comparison index. Lean chooses a finite index and ties the full-list position to twice its zero-based value.",
+      "scope_and_credit": "This is the first sentence of Question Two dot Five. The final fixed-zero question is separately stated and has a separate registration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4fcfa7e056fd2503ba936f35262857c772919fdd37f0725c2ae8712d8b098ddd",
+  "repository": "lean4human/L4H-20261211-062942-62C8-SharpRadiusBoundForBlockMatrixEigenvalues",
+  "reviewer_operation": "site-review-E-YkG_3fAqgwlPRC4hoYzdw6dABrJ3UPzb5vvWYbiTk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the fixed arXiv preprint at printed pages two through seven, including the matrix convention, eigenvalue ordering, Corollary Two dot Four and its proof, both sentences of Question Two dot Five, and the discussion after Corollary Three dot One. The first question’s positive real parameters, existential dimension, blocks and index, spectral containment, block positivity, eigenvalue convention and comparison are all present. The disk center is explicit in Lean and already appears in the proof of the upper bound. The fixed-zero strengthening, essentially Hermitian conjecture and Schatten-exponent question each have their own scope.",
+  "source_digest": "2c428930d0ff8881678eb67e2f6919f0a67d648865610ffb89c0661b778c9e3d",
+  "target_id": "proposition"
+}
