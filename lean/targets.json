@@ -24,6 +24,30 @@
           "value": "本问检验半正定块矩阵特征值上界中的加法谱圆盘半径是否尖锐。非对角块要求正规，比较指标可以选取。"
         }
       },
+      "review": {
+        "boundary_cases": "Radius and tolerance must be strictly positive, the disk includes its boundary, singular positive semidefinite blocks are allowed, and the least and greatest permissible comparison indices have the same meaning as on the printed page.",
+        "correspondence": {
+          "conclusion": "For the chosen witnesses the relevant full eigenvalue is at least the diagonal-sum eigenvalue plus the radius minus the tolerance. The indices are exactly those in the first question after converting from one-based to zero-based positions.",
+          "correspondence": "Finite complex matrices, the block constructor and the positive semidefinite predicate express the matrix assumptions. Real antitone eigenvalue lists and the characteristic polynomial products give the intended individual eigenvalues.",
+          "definitions": "Work over the complex numbers in finite dimension. The block uses the conjugate transpose of a normal matrix, its spectrum is given by characteristic polynomial roots, and the Hermitian eigenvalues are sorted in weakly decreasing order with multiplicities.",
+          "hypotheses": "The radius and tolerance are positive. The chosen dimension is positive, the chosen comparison index is valid, the off-diagonal block is normal, its spectrum lies in a single closed disk of the given radius, and the full block is positive semidefinite.",
+          "reviewer": "site-review-E-YkG_3fAqgwlPRC4hoYzdw6dABrJ3UPzb5vvWYbiTk",
+          "scope": "The first question allows some comparison index and a dimension selected for the witness. The last sentence and the operator norm paragraph on page six ask the stronger fixed-zero version. The authors already proved the corresponding upper bound.",
+          "source_statement": "The source is the first sentence of Question Two dot Five, on the fifth printed and PDF page of the November 2021 arXiv preprint by Jean-Christophe Bourin and Eun-Young Lee."
+        },
+        "dependencies": "The target imports Mathlib for finite complex matrices, positive semidefiniteness, characteristic polynomials, finite products and the complex norm. The Hermitian spectral theorem explains the real factorizations in the statement. Source registration and subsequent elaboration are separate checks.",
+        "domains": "The parameters are real, the size is a positive natural number, the matrices and disk center are complex, and the two ordered eigenvalue lists take real values. Both index sets have the sizes determined by the block dimension.",
+        "evidence": {
+          "audit_sha256": "298a50ef1c62cc3c9265dcb97bfe3f22ae3665ac288f90e3354a7ff927f46065",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4fcfa7e056fd2503ba936f35262857c772919fdd37f0725c2ae8712d8b098ddd"
+        },
+        "nonvacuity": "The positive parameters exist and allow arbitrarily small tolerance. The hypotheses on matrices and spectrum alone are satisfiable, but for tolerance smaller than radius the comparison asks for a positive spectral gap.",
+        "preparer": "site-publication-eb1b6be6b3396f6ffe7102554a9a5b7df72234c9",
+        "reviewer": "site-review-E-YkG_3fAqgwlPRC4hoYzdw6dABrJ3UPzb5vvWYbiTk",
+        "source_sha256": "2c428930d0ff8881678eb67e2f6919f0a67d648865610ffb89c0661b778c9e3d",
+        "target_digest": "2ea488869389a7ce54a9388888a7cc0536e7004d9d6d9ede5e25d07959caedcc"
+      },
       "source": {
         "authors": [
           "Jean-Christophe Bourin",
@@ -35,7 +59,7 @@
         "revision": "eb1b6be6b3396f6ffe7102554a9a5b7df72234c9",
         "sha256": "2c428930d0ff8881678eb67e2f6919f0a67d648865610ffb89c0661b778c9e3d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2ea488869389a7ce54a9388888a7cc0536e7004d9d6d9ede5e25d07959caedcc"
     }
   }
